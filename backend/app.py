@@ -54,20 +54,37 @@ def create_reservation():
 
     data = request.json
 
-    guest_id = data.get("guest_id")
+    guest_name = data.get("guest_name")
+    guest_email = data.get("guest_email")
     room_id = data.get("room_id")
     start_date = data.get("start_date")
     end_date = data.get("end_date")
 
-    if not all([guest_id, room_id, start_date, end_date]):
+    if not all([guest_name, guest_email, room_id, start_date, end_date]):
         return jsonify({"error": "missing fields"}), 400
 
+
+    # ----------- ADD THIS BLOCK (guest creation) -----------
+    import uuid
+
+    guest_id = "G" + str(uuid.uuid4())[:6]
+
+    service.session.execute(
+        "INSERT INTO guest (guest_id, name, email) VALUES (%s, %s, %s)",
+        (guest_id, guest_name, guest_email)
+    )
+    # ------------------------------------------------------
+
+
+    # ----------- KEEP / UPDATE THIS BLOCK ------------------
     result = service.create_reservation(
         guest_id,
         room_id,
         start_date,
         end_date
     )
+    # ------------------------------------------------------
+
 
     return jsonify(result)
 

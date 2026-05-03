@@ -54,20 +54,27 @@ if st.button("Get POIs"):
 # -------------------------
 st.header("Create Reservation")
 
-guest_id = st.text_input("Guest ID")
-room_id = st.text_input("Room ID")
+guest_name = st.text_input("Guest Name")
+guest_email = st.text_input("Guest Email")
+
+room_id = st.selectbox(
+    "Select Room",
+    ["R1", "R2", "R3", "R4", "R5"]
+)
+
 start_date = st.text_input("Start Date (YYYY-MM-DD)")
 end_date = st.text_input("End Date (YYYY-MM-DD)")
 
 if st.button("Create Reservation"):
 
     payload = {
-        "guest_id": guest_id,
+        "guest_name": guest_name,
+        "guest_email": guest_email,
         "room_id": room_id,
         "start_date": start_date,
         "end_date": end_date
     }
-
+    
     response = requests.post(
         f"{BASE_URL}/reservation",
         json=payload
